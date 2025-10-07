@@ -21,7 +21,11 @@ const PORT =process.env.PORT || 8080;
 connectDB();
 
 const cors = require('cors');
-app.use(cors());
+app.use(cors({
+  origin: '*',
+  credentials: true
+}));
+
 app.use(express.json());
 app.use(cookieParser());
 
